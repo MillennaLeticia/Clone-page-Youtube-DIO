@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clone simples - Página tipo YouTube</title>
+  <style>
+    /* Reset básico */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family: Arial, Helvetica, sans-serif;color:#111}
+    a{color:inherit;text-decoration:none}
+
+    /* Header */
+    .topbar{height:56px;background:#fff;border-bottom:1px solid #e6e6e6;display:flex;align-items:center;padding:0 16px;gap:12px}
+    .menu-btn{width:36px;height:36px;border-radius:4px;background:linear-gradient(180deg,#f3f3f3,#e9e9e9);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .logo{font-weight:700;font-size:18px}
+    .search{flex:1;display:flex;justify-content:center}
+    .search input{width:60%;max-width:640px;padding:8px 12px;border:1px solid #ddd;border-radius:2px}
+    .avatar{width:36px;height:36px;border-radius:50%;background:#ccc}
+
+    /* Página principal */
+    .container{display:flex;gap:24px;padding:24px;background:#fafafa;min-height:calc(100vh - 56px)}
+
+    /* Player + info */
+    .main{flex:1;min-width:0}
+    .player{background:#000;height:420px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px}
+
+    .meta{margin-top:12px}
+    .title{font-size:18px;font-weight:600;margin-bottom:8px}
+    .channel-row{display:flex;align-items:center;gap:12px}
+    .channel-avatar{width:48px;height:48px;border-radius:50%;background:#ddd}
+    .channel-info{flex:1}
+    .subscribe{background:#ff3b30;color:#fff;padding:8px 14px;border-radius:4px;font-weight:700}
+    .btns{display:flex;gap:8px;align-items:center;margin-left:8px}
+    .statline{margin-top:10px;color:#666;font-size:13px}
+
+    .description{margin-top:14px;padding:12px;background:#fff;border-radius:6px;border:1px solid #eee;color:#333}
+    .description p{font-size:13px;line-height:1.4}
+
+    /* Sidebar */
+    .sidebar{width:320px}
+    .suggestion{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.04);align-items:flex-start}
+    .thumb{width:48%;min-width:120px;height:70px;border-radius:4px;background:linear-gradient(135deg,#ddd,#ccc)}
+    .suggestion .meta{flex:1}
+    .suggestion .meta .s-title{font-size:13px;font-weight:600}
+    .suggestion .meta .s-channel{font-size:12px;color:#777;margin-top:4px}
+
+    /* Right column smaller thumbnails */
+    .right-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+
+    /* Responsividade */
+    @media (max-width:1000px){
+      .container{padding:12px}
+      .sidebar{display:none}
+      .player{height:300px}
+      .search input{width:80%}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="menu-btn">☰</div>
+    <div class="logo">YouTube</div>
+    <div class="search">
+      <input placeholder="Pesquisar"/>
+    </div>
+    <div class="avatar"></div>
+  </header>
+
+  <main class="container">
+    <section class="main">
+      <div class="player"> <!-- área do vídeo (só imagem/placeholder) -->
+        <div style="text-align:center">
+          <div style="font-size:14px;opacity:0.85">DIO.me</div>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="title">Semana Front-end | Dia 01: Construindo uma Landing Page no Mundo Invertido com HTML e CSS</div>
+        <div class="channel-row" style="margin-top:10px">
+          <div class="channel-avatar"></div>
+          <div class="channel-info">
+            <div style="font-weight:700">DIO <span style="color:#666;font-weight:400;font-size:13px;margin-left:6px">83,3 mil inscritos</span></div>
+            <div class="statline">28.418 visualizações • Transmitido ao vivo em 23 ago. de 2022</div>
+          </div>
+          <div style="display:flex;align-items:center">
+            <button class="subscribe">INSCREVA-SE</button>
+            <div class="btns">
+              <button style="padding:8px 10px;border-radius:4px;background:#f3f3f3;border:1px solid #e6e6e6">👍 2 mil</button>
+              <button style="padding:8px 10px;border-radius:4px;background:#f3f3f3;border:1px solid #e6e6e6">🔗 Compartilhar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="description">
+          <p><strong>Inicie uma aventura imersiva no mundo do Front-end com HTML e CSS.</strong> Para isso, criaremos uma landing page com a temática da série Stranger Things, a qual contará com a implementação de um theme switcher (light e dark) para explorarmos os mistérios do mundo invertido.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <!-- lista de vídeos sugeridos (miniaturas) -->
+      <div class="right-list">
+        <div class="suggestion">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div class="s-title">Geração Tech Unimed - BH · Ciência de Dados</div>
+            <div class="s-channel">DigitalInnovationOne • 2,1 mil visualizações</div>
+          </div>
+        </div>
+
+        <div class="suggestion">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div class="s-title">Scrum Talks</div>
+            <div class="s-channel">DigitalInnovationOne • 1,6 mil visualizações</div>
+          </div>
+        </div>
+
+        <div class="suggestion">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div class="s-title">Machine Learning Avançado - Fast Track</div>
+            <div class="s-channel">DigitalInnovationOne • 1,7 mil visualizações</div>
+          </div>
+        </div>
+
+        <div class="suggestion">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div class="s-title">Global Skills #2 - Project Planning</div>
+            <div class="s-channel">DigitalInnovationOne • 971 visualizações</div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
